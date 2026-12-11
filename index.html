@@ -1026,9 +1026,11 @@ draw(0);
 </script>
 <script>
 (function(){
-  var KEY='sonda-theme', b=document.body;
+  var KEY='fourier-theme', b=document.body;
   function isDark(){return b.getAttribute('data-theme')==='dark';}
-  var stored=null;try{stored=localStorage.getItem(KEY);}catch(e){}
+  var stored=null;try{stored=localStorage.getItem(KEY);
+    if(stored!=='dark'&&stored!=='light'){var o=localStorage.getItem('sonda-theme');if(o==='dark'||o==='light'){stored=o;localStorage.setItem(KEY,o);}}
+  }catch(e){}
   b.setAttribute('data-theme', stored==='dark'?'dark':'light');
   var btn=document.createElement('button');
   btn.id='sondaThemeBtn'; btn.type='button';
